@@ -12,6 +12,7 @@ export interface IPage {
   spaceId: string;
   workspaceId: string;
   isLocked: boolean;
+  status?: string;
   lastUpdatedById: string;
   createdAt: Date;
   updatedAt: Date;

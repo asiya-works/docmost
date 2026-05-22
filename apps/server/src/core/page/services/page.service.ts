@@ -216,6 +216,7 @@ export class PageService {
         lastUpdatedById: user.id,
         updatedAt: new Date(),
         contributorIds: contributorIds,
+        ...(updatePageDto.status !== undefined && { status: updatePageDto.status }),
       },
       page.id,
     );

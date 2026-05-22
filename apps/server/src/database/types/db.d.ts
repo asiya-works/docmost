@@ -281,6 +281,7 @@ export interface Pages {
   position: string | null;
   slugId: string;
   spaceId: string;
+  status: Generated<string>;
   textContent: string | null;
   title: string | null;
   tsv: string | null;

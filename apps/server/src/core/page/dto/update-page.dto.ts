@@ -21,4 +21,8 @@ export class UpdatePageDto extends PartialType(CreatePageDto) {
   @Transform(({ value }) => value?.toLowerCase() ?? 'json')
   @IsIn(['json', 'markdown', 'html'])
   format?: ContentFormat;
+
+  @IsOptional()
+  @IsIn(['draft', 'review', 'approved', 'rejected'])
+  status?: string;
 }
