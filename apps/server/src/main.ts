@@ -110,6 +110,7 @@ async function bootstrap() {
     .addHook('preHandler', function (req, reply, done) {
       // don't require workspaceId for the following paths
       const excludedPaths = [
+        '/api/auth/config',
         '/api/auth/setup',
         '/api/health',
         '/api/billing/stripe/webhook',

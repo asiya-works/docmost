@@ -49,6 +49,7 @@ import { ClsMiddleware } from 'nestjs-cls';
 export class CoreModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
     const excludedRoutes = [
+      { path: 'auth/config', method: RequestMethod.GET },
       { path: 'auth/setup', method: RequestMethod.POST },
       { path: 'health', method: RequestMethod.GET },
       { path: 'health/live', method: RequestMethod.GET },

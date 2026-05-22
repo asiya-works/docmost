@@ -20,7 +20,7 @@ import PasswordReset from "./pages/auth/password-reset";
 import Billing from "@/ee/billing/pages/billing.tsx";
 import CloudLogin from "@/ee/pages/cloud-login.tsx";
 import CreateWorkspace from "@/ee/pages/create-workspace.tsx";
-import { isCloud } from "@/lib/config.ts";
+import { isCloud, isSingleUserMode } from "@/lib/config.ts";
 import { useTranslation } from "react-i18next";
 import Security from "@/ee/security/pages/security.tsx";
 import License from "@/ee/licence/pages/license.tsx";
@@ -56,16 +56,25 @@ export default function App() {
     <>
       <Routes>
         <Route index element={<Navigate to="/home" />} />
-        <Route path={"/login"} element={<LoginPage />} />
+
+        {isSingleUserMode() ? (
+          <Route path={"/login"} element={<Navigate to="/home" />} />
+        ) : (
+          <Route path={"/login"} element={<LoginPage />} />
+        )}
+
         <Route path={"/invites/:invitationId"} element={<InviteSignup />} />
         <Route path={"/forgot-password"} element={<ForgotPassword />} />
         <Route path={"/password-reset"} element={<PasswordReset />} />
         <Route path={"/login/mfa"} element={<MfaChallengePage />} />
         <Route path={"/login/mfa/setup"} element={<MfaSetupRequiredPage />} />
 
-        {!isCloud() && (
-          <Route path={"/setup/register"} element={<SetupWorkspace />} />
-        )}
+        {!isCloud() &&
+          (isSingleUserMode() ? (
+            <Route path={"/setup/register"} element={<Navigate to="/home" />} />
+          ) : (
+            <Route path={"/setup/register"} element={<SetupWorkspace />} />
+          ))}
 
         {isCloud() && (
           <>

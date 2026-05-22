@@ -75,6 +75,13 @@ export class EnvironmentService {
     return new Date(Date.now() + msUntilExpiry);
   }
 
+  isSingleUserMode(): boolean {
+    const mode = this.configService
+      .get<string>('SINGLE_USER_MODE', 'false')
+      .toLowerCase();
+    return mode === 'true';
+  }
+
   getGotenbergUrl(): string | undefined {
     return this.configService.get<string>('GOTENBERG_URL');
   }
