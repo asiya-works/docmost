@@ -19,6 +19,7 @@ import { Collaboration, isChangeOrigin } from "@tiptap/extension-collaboration";
 import { CollaborationCaret } from "@tiptap/extension-collaboration-caret";
 import { HocuspocusProvider } from "@hocuspocus/provider";
 import {
+  Annotation,
   Comment,
   Details,
   DetailsContent,
@@ -238,6 +239,11 @@ export const mainExtensions = [
   Comment.configure({
     HTMLAttributes: {
       class: "comment-mark",
+    },
+  }),
+  Annotation.configure({
+    HTMLAttributes: {
+      class: "annotation-mark",
     },
   }),
   Mention.configure({
