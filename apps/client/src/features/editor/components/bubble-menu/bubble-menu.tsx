@@ -74,6 +74,9 @@ export const EditorBubbleMenu: FC<EditorBubbleMenuProps> = (props) => {
         return null;
       }
 
+      const getAnnotationActive = (type: string) =>
+        ctx.editor.isActive("annotation", { type });
+
       return {
         isBold: ctx.editor.isActive("bold"),
         isItalic: ctx.editor.isActive("italic"),
@@ -81,6 +84,10 @@ export const EditorBubbleMenu: FC<EditorBubbleMenuProps> = (props) => {
         isStrike: ctx.editor.isActive("strike"),
         isCode: ctx.editor.isActive("code"),
         isComment: ctx.editor.isActive("comment"),
+        isStrong: getAnnotationActive("strong"),
+        isFine: getAnnotationActive("fine"),
+        isWeak: getAnnotationActive("weak"),
+        isCut: getAnnotationActive("cut"),
       };
     },
   });
@@ -165,6 +172,20 @@ export const EditorBubbleMenu: FC<EditorBubbleMenuProps> = (props) => {
   const [isNodeSelectorOpen, setIsNodeSelectorOpen] = useState(false);
   const [isTextAlignmentSelectorOpen, setIsTextAlignmentOpen] = useState(false);
   const [isColorSelectorOpen, setIsColorSelectorOpen] = useState(false);
+
+  const annotationTypes = [
+    { type: "strong" as const, color: "#16a34a", label: "Strong" },
+    { type: "fine" as const, color: "#2563eb", label: "Fine" },
+    { type: "weak" as const, color: "#ca8a04", label: "Weak" },
+    { type: "cut" as const, color: "#dc2626", label: "Cut" },
+  ];
+
+  const annotationActiveStates: Record<string, boolean> = {
+    strong: editorState?.isStrong ?? false,
+    fine: editorState?.isFine ?? false,
+    weak: editorState?.isWeak ?? false,
+    cut: editorState?.isCut ?? false,
+  };
 
   // Hide the bubble menu immediately when AI menu is shown
   if (showAiMenu || showLinkMenu) return;
@@ -258,6 +279,40 @@ export const EditorBubbleMenu: FC<EditorBubbleMenuProps> = (props) => {
             <IconMessage size={16} stroke={2} />
           </ActionIcon>
         </Tooltip>
+
+        <div className={classes.divider} />
+
+        {annotationTypes.map(({ type, color, label }) => (
+          <Tooltip key={type} label={t(label)} withArrow withinPortal={false}>
+            <ActionIcon
+              variant="default"
+              size="lg"
+              radius="6px"
+              aria-label={t(label)}
+              style={{ border: "none" }}
+              className={clsx({
+                [classes.active]: annotationActiveStates[type],
+              })}
+              onClick={() =>
+                props.editor
+                  .chain()
+                  .focus()
+                  .toggleAnnotation(type)
+                  .run()
+              }
+            >
+              <div
+                style={{
+                  width: rem(12),
+                  height: rem(12),
+                  borderRadius: "50%",
+                  backgroundColor: color,
+                  opacity: annotationActiveStates[type] ? 1 : 0.7,
+                }}
+              />
+            </ActionIcon>
+          </Tooltip>
+        ))}
       </div>
     </BubbleMenu>
   );
